@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>مخطط الكاميرات والفايبر</title>
+<style>
+html,body{margin:0;height:100%;font-family:sans-serif}
+#map{position:absolute;top:0;left:0;right:0;bottom:56px}
+#bar{position:absolute;bottom:0;left:0;right:0;height:56px;display:flex;background:#111}
+#bar button{flex:1;border:0;background:#1b5e20;color:#fff;font-size:15px;margin:2px}
+#info{position:absolute;top:8px;left:8px;z-index:1000;background:rgba(0,0,0,.7);color:#fff;padding:6px 10px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="info">الطول: 0 م</div>
+<div id="map"></div>
+<div id="bar">
+  <button id="bStart">ابدأ مسار</button>
+  <button id="bNode">عقدة</button>
+  <button id="bStop">إيقاف</button>
+  <button id="bRep">التقرير</button>
+  <button id="bDl">تحميل</button>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
